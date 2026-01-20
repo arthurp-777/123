@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receitas Deliciosas - Arthur Poersch</title>
+    <style>
+        /* Reset e Configurações Básicas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Barra de Navegação */
+        nav {
+            background-color: #4a4a4a;
+            padding: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #ff6b6b;
+        }
+
+        /* Conteúdo Principal */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .receitas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Cartão de Receita */
+        .receita-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .receita-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .receita-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .receita-content {
+            padding: 1.5rem;
+        }
+
+        .receita-content h2 {
+            margin-bottom: 0.8rem;
+            color: #ff6b6b;
+            font-size: 1.4rem;
+        }
+
+        .receita-content h3 {
+            margin: 1rem 0 0.5rem;
+            color: #4a4a4a;
+            font-size: 1.1rem;
+        }
+
+        .ingredientes, .modo-preparo {
+            margin-bottom: 1rem;
+        }
+
+        .ingredientes ul, .modo-preparo ol {
+            padding-left: 1.2rem;
+        }
+
+        .ingredientes li, .modo-preparo li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #ff5252;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Seção de Categorias */
+        .categorias {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .categoria-btn {
+            background-color: #4a4a4a;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .categoria-btn:hover {
+            background-color: #ff6b6b;
+        }
+
+        /* Busca */
+        .busca-container {
+            max-width: 600px;
+            margin: 1.5rem auto;
+            position: relative;
+        }
+
+        .busca-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .busca-input:focus {
+            border-color: #ff6b6b;
+        }
+
+        .busca-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .receitas-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Receitas Deliciosas</h1>
+        <p>Por Arthur Poersch - Receitas fáceis e deliciosas para o seu dia a dia</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio" class="btn-nav">Início</a></li>
+            <li><a href="#receitas" class="btn-nav">Receitas</a></li>
+            <li><a href="#categorias" class="btn-nav">Categorias</a></li>
+            <li><a href="#sobre" class="btn-nav">Sobre</a></li>
+            <li><a href="#contato" class="btn-nav">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="inicio" class="busca-container">
+            <h2>Encontre sua receita</h2>
+            <input type="text" class="busca-input" placeholder="Buscar receitas (ex: bolo de chocolate, lasanha)...">
+            <button class="busca-btn">Buscar</button>
+        </section>
+
+        <section id="categorias" class="categorias">
+            <button class="categoria-btn" onclick="filtrarReceitas('todas')">Todas</button>
+            <button class="categoria-btn" onclick="filtrarReceitas('bolos')">Bolos</button>
+            <button class="categoria-btn" onclick="filtrarReceitas('salgados')">Salgados</button>
+            <button class="categoria-btn" onclick="filtrarReceitas('doces')">Doces</button>
+            <button class="categoria-btn" onclick="filtrarReceitas('bebidas')">Bebidas</button>
+            <button class="categoria-btn" onclick="filtrarReceitas('vegetarianas')">Vegetarianas</button>
+        </section>
+
+        <section id="receitas" class="receitas-container">
+            <!-- Receita 1: Bolo de Chocolate -->
+            <article class="receita-card" data-categoria="bolos doces">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1176&q=80" alt="Bolo de Chocolate" class="receita-img">
+                <div class="receita-content">
+                    <h2>Bolo de Chocolate</h2>
+                    <h3>Ingredientes</h3>
+                    <div class="ingredientes">
+                        <ul>
+                            <li>2 xícaras de farinha de trigo</li>
+                            <li>1 xícara de açúcar</li>
+                            <li>1 xícara de chocolate em pó</li>
+                            <li>1 colher de sopa de fermento em pó</li>
+                            <li>1 xícara de leite</li>
+                            <li>2 ovos</li>
+                            <li>1/2 xícara de óleo</li>
+                            <li>1 colher de chá de essência de baunilha</li>
+                        </ul>
+                    </div>
+                    <h3>Modo de Preparo</h3>
+                    <div class="modo-preparo">
+                        <ol>
+                            <li>Pré-aqueça o forno a 180°C.</li>
+                            <li>Misture todos os ingredientes secos em uma tigela.</li>
+                            <li>Adicione os ingredientes líquidos e misture bem.</li>
+                            <li>Despeje a massa em uma forma untada e enfarinhada.</li>
+                            <li>Asse por 30-40 minutos ou até que um palito saia limpo.</li>
+                        </ol>
+                    </div>
+                    <a href="#inicio" class="btn">Voltar ao Topo</a>
+                </div>
+            </article>
+
+            <!-- Receita 2: Lasanha à Bolonhesa -->
+            <article class="receita-card" data-categoria="salgados">
+                <img src="https://images.unsplash.com/photo-1621996601196-6f8c7f576e1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Lasanha à Bolonhesa" class="receita-img">
+                <div class="receita-content">
+                    <h2>Lasanha à Bolonhesa</h2>
+                    <h3>Ingredientes</h3>
+                    <div class="ingredientes">
+                        <ul>
+                            <li>500g de carne moída</li>
+                            <li>1 cebola picada</li>
+                            <li>2 dentes de alho picados</li>
+                            <li>1 lata de molho de tomate</li>
+                            <li>1 pacote de massa para lasanha</li>
+                            <li>250g de queijo mussarela ralado</li>
+                            <li>Sal e pimenta a gosto</li>
+                            <li>1 colher de sopa de azeite</li>
+                        </ul>
+                    </div>
+                    <h3>Modo de Preparo</h3>
+                    <div class="modo-preparo">
+                        <ol>
+                            <li>Refogue a cebola e o alho no azeite até dourar.</li>
+                            <li>Acrescente a carne moída e cozinhe até dourar.</li>
+                            <li>Adicione o molho de tomate, sal e pimenta, e deixe cozinhar por 10 minutos.</li>
+                            <li>Monte camadas de massa, molho e queijo em um refratário.</li>
+                            <li>Asse no forno a 180°C por 30 minutos.</li>
+                        </ol>
+                    </div>
+                    <a href="#inicio" class="btn">Voltar ao Topo</a>
+                </div>
+            </article>
+
+            <!-- Receita 3: Brigadeiro -->
+            <article class="receita-card" data-categoria="doces">
+                <img src="https://images.unsplash.com/photo-1603325042646-a8da93011bff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Brigadeiro" class="receita-img">
+                <div class="receita-content">
+                    <h2>Brigadeiro</h2>
+                    <h3>Ingredientes</h3>
+                    <div class="ingredientes">
+                        <ul>
+                            <li>1 lata de leite condensado</li>
+                            <li>1 colher de sopa de manteiga</li>
+                            <li>4 colheres de sopa de chocolate em pó</li>
+                            <li>Chocolate granulado para decorar</li>
+                        </ul>
+                    </div>
+                    <h3>Modo de Preparo</h3>
+                    <div class="modo-preparo">
+                        <ol>
+                            <li>Misture o leite condensado, a manteiga e o chocolate em pó em uma panela.</li>
+                            <li>Cozinhe em fogo baixo, mexendo sempre, até desgrudar do fundo.</li>
+                            <li>Deixe esfriar e faça bolinhas.</li>
+                            <li>Passe no chocolate granulado.</li>
+                        </ol>
+                    </div>
+                    <a href="#inicio" class="btn">Voltar ao Topo</a>
+                </div>
+            </article>
+
+            <!-- Receita 4: Pão de Queijo -->
+            <article class="receita-card" data-categoria="salgados vegetarianas">
+                <img src="https://images.unsplash.com/photo-1626583774496-24d98b550e0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Pão de Queijo" class="receita-img">
+                <div class="receita-content">
+                    <h2>Pão de Queijo</h2>
+                    <h3>Ingredientes</h3>
+                    <div class="ingredientes">
+                        <ul>
+                            <li>500g de polvilho doce</li>
+                            <li>250g de queijo ralado (meia cura ou parmesão)</li>
+                            <li>2 ovos</li>
+                            <li>1/2 xícara de óleo</li>
+                            <li>1 xícara de leite</li>
+                            <li>Sal a gosto</li>
+                        </ul>
+                    </div>
+                    <h3>Modo de Preparo</h3>
+                    <div class="modo-preparo">
+                        <ol>
+                            <li>Misture todos os ingredientes até formar uma massa homogênea.</li>
+                            <li>Faça bolinhas com as mãos untadas.</li>
+                            <li>Coloque em uma assadeira e asse em forno pré-aquecido a 200°C por 20-25 minutos.</li>
+                        </ol>
+                    </div>
+                    <a href="#inicio" class="btn">Voltar ao Topo</a>
+                </div>
+            </article>
+
+            <!-- Receita 5: Moqueca de Peixe -->
+            <article class="receita-card" data-categoria="salgados">
+                <img src="https://images.unsplash.com/photo-1603894724517-9d19dc2bb9bb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Moqueca de Peixe" class="receita-img">
+                <div class="receita-content">
+                    <h2>Moqueca de Peixe</h2>
+                    <h3>Ingredientes</h3>
+                    <div class="ingredientes">
+                        <ul>
+                            <li>1kg de peixe em postas (pescada, robalo ou badejo)</li>
+                            <li>1 cebola em rodelas</li>
+                            <li>1 pimentão verde em tiras</li>
+                            <li>1 pimentão vermelho em tiras</li>
+                            <li>2 tomates em rodelas</li>
+                            <li>1 lata de leite de coco</li>
+                            <li>1 maço de coentro</li>
+                            <li>2 colheres de sopa de azeite de dendê</li>
+                            <li>Suco de 1 limão</li>
+                            <li>Sal e pimenta a gosto</li>
+                        </ul>
+                    </div>
+                    <h3>Modo de Preparo</h3>
+                    <div class="modo-preparo">
+                        <ol>
+                            <li>Tempere o peixe com sal, pimenta e suco de limão.</li>
+                            <li>Em uma panela de barro, coloque o azeite de dendê, cebola, pimentões e tomates.</li>
+                            <li>Adicione o peixe e o leite de coco.</li>
+                            <li>Cozinhe em fogo baixo por 20-25 minutos.</li>
+                            <li>Finalize com coentro picado.</li>
+                        </ol>
+                    </div>
+                    <a href="#inicio" class="btn">Voltar ao Topo</a>
+                </div>
+            </article>
+
+            <!-- Receita 6: Tiramisu -->
+            <article class="receita-card" data-categoria="doces">
+                <img src="https://images.unsplash.com/photo-1589302168068-955AC8222d97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Tiramisu" class="receita-img">
+                <div class="receita-content">
+                    <h2>Tiramisu</h2>
+                    <h3>Ingredientes</h3>
+                    <div class="ingredientes">
+                        <ul>
+                            <li>3 ovos</li>
+                            <li>100g de açúcar</li>
+                            <li>250g de mascarpone</li>
+                            <li>200ml de café forte</li>
+                            <li>2 colheres de sopa de licor de café (opcional)</li>
+                            <li>200g de biscoito champanhe</li>
+                            <li>Cacau em pó para decorar</li>
+                        </ul>
+                    </div>
+                    <h3>Modo de Preparo</h3>
+                    <div class="modo-preparo">
+                        <ol>
+                            <li>Bata as gemas com o açúcar até ficar claro.</li>
+                            <li>Adicione o mascarpone e misture.</li>
+                            <li>Bata as claras em neve e incorpore à mistura.</li>
+                            <li>Molhe os biscoitos no café e arrume em uma travessa.</li>
+                            <li>Coloque uma camada de creme, repita e finalize com cacau em pó.</li>
+                            <li>Leve à geladeira por 4 horas.</li>
+                        </ol>
+                    </div>
+                    <a href="#inicio" class="btn">Voltar ao Topo</a>
+                </div>
+            </article>
+        </section>
+
+        <section id="sobre">
+            <h2>Sobre o Site</h2>
+            <p>Este site foi criado por <strong>Arthur Poersch</strong> para compartilhar receitas deliciosas e fáceis de fazer. Aqui você encontra desde pratos tradicionais até sobremesas incríveis, tudo testado e aprovado!</p>
+            <p>Se você gostou das receitas, compartilhe com seus amigos e familiares. Bom apetite!</p>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+            <p>Entre em contato para sugestões, críticas ou apenas para trocar uma ideia sobre culinária!</p>
+            <p>Email: <a href="mailto:arthur@receitasdeliciosas.com">arthur@receitasdeliciosas.com</a></p>
+            <div class="social-links">
+                <a href="#">Facebook</a> |
+                <a href="#">Instagram</a> |
+                <a href="#">YouTube</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Receitas Deliciosas - Arthur Poersch. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Função para filtrar receitas por categoria
+        function filtrarReceitas(categoria) {
+            const receitas = document.querySelectorAll('.receita-card');
+
+            receitas.forEach(receita => {
+                if (categoria === 'todas' || receita.dataset.categoria.includes(categoria)) {
+                    receita.style.display = 'block';
+                } else {
+                    receita.style.display = 'none';
+                }
+            });
+        }
+
+        // Função para rolar suavemente até as seções
+        document.querySelectorAll('.btn-nav').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Função para busca de receitas
+        document.querySelector('.busca-btn').addEventListener('click', function() {
+            const busca = document.querySelector('.busca-input').value.toLowerCase();
+            const receitas = document.querySelectorAll('.receita-card');
+
+            receitas.forEach(receita => {
+                const titulo = receita.querySelector('h2').textContent.toLowerCase();
+                if (titulo.includes(busca)) {
+                    receita.style.display = 'block';
+                } else {
+                    receita.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
